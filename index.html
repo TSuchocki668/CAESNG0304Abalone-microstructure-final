@@ -3,288 +3,380 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Abalone shell microstructure — interactive stepper</title>
+<title>Figure D, Abalone Nacre</title>
 <style>
-body { font-family: sans-serif; background: #F8F7F4; margin: 0; padding: 16px; }
-.diagram-box { background: #F8F6F0; border: 0.5px solid #C8C0B0; border-radius: 10px; overflow: hidden; margin-bottom: 12px; }
-.xbtn { padding: 8px 22px; border: 0.5px solid #ccc; border-radius: 8px; background: #fff; font-size: 14px; cursor: pointer; }
-.xbtn:disabled { opacity: 0.35; cursor: default; }
-.xdot { width: 8px; height: 8px; border-radius: 50%; background: #ccc; flex-shrink: 0; }
-.xdot.on { background: #17324D; }
-@keyframes cchalk { from { stroke-dashoffset: 580; } to { stroke-dashoffset: 0; } }
-.cc { stroke-dasharray: 580; stroke-dashoffset: 580; animation: cchalk 1s ease-out forwards; }
-@media (prefers-reduced-motion: reduce) { .cc { animation: none; stroke-dashoffset: 0; } }
+  body { margin: 0; padding: 16px; background: #FFFFFF; color: #000; font-family: Helvetica, Arial, sans-serif; }
+  .wrap { max-width: 640px; margin: 0 auto; }
+  .figlabel { font-weight: bold; font-size: 17px; margin: 0 0 6px; }
+  .legend { font-size: 16px; line-height: 1.55; margin: 0 0 14px; }
+  .stage { border: 1px solid #D9D4C7; border-radius: 10px; padding: 8px; background: #FBFAF6; }
+  .step svg { display: block; }
+  .cap { min-height: 6.5em; margin: 12px 0; }
+  .cap h2 { font-size: 17px; margin: 0 0 4px; }
+  .cap p { font-size: 16px; line-height: 1.55; margin: 0; }
+  .count { font-size: 14px; margin: 4px 0 0; }
+  .nav { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  button { font: inherit; font-size: 16px; padding: 10px 20px; min-height: 44px; border: 1px solid #555; border-radius: 8px; background: #fff; color: #000; cursor: pointer; }
+  button:disabled { opacity: 0.4; cursor: default; }
+  button:focus-visible, .stage:focus-visible { outline: 3px solid #457B9D; outline-offset: 2px; }
+  .dots { display: flex; gap: 6px; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: #C9C3B5; }
+  .dot.on { background: #000; }
+  .tag { font-size: 13px; text-align: left; margin: 16px 0 0; color: #000; }
+  @keyframes draw { from { stroke-dashoffset: 700; } to { stroke-dashoffset: 0; } }
+  .cc { stroke-dasharray: 700; stroke-dashoffset: 700; animation: draw 1.2s ease-out forwards; }
+  @media (prefers-reduced-motion: reduce) { .cc { animation: none; stroke-dashoffset: 0; } }
 </style>
 </head>
 <body>
-
-<div class="diagram-box">
-
-<div id="s1">
-<svg width="100%" viewBox="0 0 660 240" role="img"><title>Step 1: the mystery</title>
-  <text x="330" y="22" text-anchor="middle" font-size="14" font-weight="500" fill="#712B13" font-family="sans-serif">The mystery: same mineral, very different behavior</text>
-  <rect x="60" y="36" width="210" height="148" rx="8" fill="#EDEAE0" stroke="#9A9480" stroke-width="1"/>
-  <text x="165" y="62" text-anchor="middle" font-size="15" font-weight="500" fill="#5F5E5A" font-family="sans-serif">chalk</text>
-  <text x="165" y="80" text-anchor="middle" font-size="12" fill="#888780" font-family="sans-serif">calcium carbonate</text>
-  <line x1="129" y1="115" x2="201" y2="115" stroke="#D85A30" stroke-width="3" stroke-linecap="round"/>
-  <line x1="193" y1="90" x2="129" y2="115" stroke="#D85A30" stroke-width="2" stroke-linecap="round"/>
-  <line x1="173" y1="95" x2="201" y2="115" stroke="#D85A30" stroke-width="2" stroke-linecap="round"/>
-  <line x1="143" y1="133" x2="187" y2="102" stroke="#D85A30" stroke-width="1.5" stroke-linecap="round"/>
-  <text x="165" y="170" text-anchor="middle" font-size="12" fill="#993C1D" font-family="sans-serif">crumbles easily</text>
-  <text x="330" y="97" text-anchor="middle" font-size="13" font-weight="500" fill="#17324D" font-family="sans-serif">same mineral</text>
-  <text x="330" y="116" text-anchor="middle" font-size="13" fill="#457B9D" font-family="sans-serif">CaCO&#x2083;</text>
-  <text x="330" y="136" text-anchor="middle" font-size="11" fill="#888" font-family="sans-serif">Why such a difference?</text>
-  <rect x="390" y="36" width="210" height="148" rx="8" fill="#EEF5F2" stroke="#0F6E56" stroke-width="1"/>
-  <text x="495" y="62" text-anchor="middle" font-size="14" font-weight="500" fill="#085041" font-family="sans-serif">abalone shell</text>
-  <text x="495" y="80" text-anchor="middle" font-size="12" fill="#0F6E56" font-family="sans-serif">calcium carbonate</text>
-  <rect x="402" y="90" width="38" height="11" rx="2" fill="#C8A86A" stroke="#8B6A30" stroke-width="0.4"/>
-  <rect x="444" y="90" width="38" height="11" rx="2" fill="#C8A86A" stroke="#8B6A30" stroke-width="0.4"/>
-  <rect x="486" y="90" width="38" height="11" rx="2" fill="#C8A86A" stroke="#8B6A30" stroke-width="0.4"/>
-  <rect x="402" y="103" width="158" height="4" rx="1" fill="#7F77DD" stroke="#3C3489" stroke-width="0.4"/>
-  <rect x="408" y="109" width="38" height="11" rx="2" fill="#C8A86A" stroke="#8B6A30" stroke-width="0.4"/>
-  <rect x="450" y="109" width="38" height="11" rx="2" fill="#C8A86A" stroke="#8B6A30" stroke-width="0.4"/>
-  <rect x="402" y="122" width="158" height="4" rx="1" fill="#7F77DD" stroke="#3C3489" stroke-width="0.4"/>
-  <rect x="402" y="128" width="38" height="11" rx="2" fill="#C8A86A" stroke="#8B6A30" stroke-width="0.4"/>
-  <rect x="444" y="128" width="38" height="11" rx="2" fill="#C8A86A" stroke="#8B6A30" stroke-width="0.4"/>
-  <rect x="486" y="128" width="38" height="11" rx="2" fill="#C8A86A" stroke="#8B6A30" stroke-width="0.4"/>
-  <text x="495" y="165" text-anchor="middle" font-size="12" font-weight="500" fill="#085041" font-family="sans-serif">3,000x tougher</text>
-</svg>
+<div class="wrap">
+  <p class="figlabel">Figure D</p>
+  <p class="legend">Step through a simplified slice of abalone nacre to see how its arrangement helps resist cracking. Real tablets are many-sided and vary in size. The organic layers can be only tens of nanometers thick, so the drawing enlarges them to make the pattern visible.</p>
+  <div class="stage" id="stage" tabindex="0" aria-label="Figure D steps. Use the left and right arrow keys or the Back and Forward buttons.">
+<div class="step" id="s1"><svg viewBox="0 0 400 250" width="100%" role="img" aria-label="Two side-by-side samples. On the left, a solid block of aragonite with a crack running straight across it. On the right, nacre, drawn as stacked tablets separated by thin teal organic layers." xmlns="http://www.w3.org/2000/svg" ><rect x="20" y="70" width="165" height="108" rx="3" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.8"/><path d="M 20.0 124.0 L 38.3 123.6 L 56.7 124.5 L 75.0 127.4 L 93.3 123.7 L 111.7 124.1 L 130.0 124.7 L 148.3 121.5 L 166.7 124.1 L 185.0 124.0" fill="none" stroke="#9B2226" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" class=""/><rect x="215.0" y="70.0" width="25.4" height="17.6" rx="1.6" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="242.9" y="70.0" width="27.7" height="17.6" rx="1.6" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="240.4" y="70.0" width="2.6" height="17.6" fill="#2A9D8F"/>
+<rect x="273.2" y="70.0" width="24.5" height="17.6" rx="1.6" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="270.7" y="70.0" width="2.6" height="17.6" fill="#2A9D8F"/>
+<rect x="300.2" y="70.0" width="26.1" height="17.6" rx="1.6" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="297.7" y="70.0" width="2.6" height="17.6" fill="#2A9D8F"/>
+<rect x="328.9" y="70.0" width="25.2" height="17.6" rx="1.6" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="326.3" y="70.0" width="2.6" height="17.6" fill="#2A9D8F"/>
+<rect x="356.6" y="70.0" width="23.4" height="17.6" rx="1.6" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="354.1" y="70.0" width="2.6" height="17.6" fill="#2A9D8F"/>
+<rect x="215.0" y="87.6" width="165.0" height="4.0" fill="#2A9D8F"/>
+<rect x="215.0" y="91.6" width="27.8" height="17.6" rx="1.6" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="245.3" y="91.6" width="19.6" height="17.6" rx="1.6" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="242.8" y="91.6" width="2.6" height="17.6" fill="#2A9D8F"/>
+<rect x="267.5" y="91.6" width="27.5" height="17.6" rx="1.6" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="265.0" y="91.6" width="2.6" height="17.6" fill="#2A9D8F"/>
+<rect x="297.6" y="91.6" width="28.8" height="17.6" rx="1.6" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="295.0" y="91.6" width="2.6" height="17.6" fill="#2A9D8F"/>
+<rect x="328.9" y="91.6" width="24.4" height="17.6" rx="1.6" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="326.4" y="91.6" width="2.6" height="17.6" fill="#2A9D8F"/>
+<rect x="355.9" y="91.6" width="24.1" height="17.6" rx="1.6" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="353.3" y="91.6" width="2.6" height="17.6" fill="#2A9D8F"/>
+<rect x="215.0" y="109.2" width="165.0" height="4.0" fill="#2A9D8F"/>
+<rect x="215.0" y="113.2" width="27.6" height="17.6" rx="1.6" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="245.2" y="113.2" width="20.5" height="17.6" rx="1.6" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="242.6" y="113.2" width="2.6" height="17.6" fill="#2A9D8F"/>
+<rect x="268.2" y="113.2" width="26.9" height="17.6" rx="1.6" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="265.6" y="113.2" width="2.6" height="17.6" fill="#2A9D8F"/>
+<rect x="297.6" y="113.2" width="23.2" height="17.6" rx="1.6" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="295.1" y="113.2" width="2.6" height="17.6" fill="#2A9D8F"/>
+<rect x="323.3" y="113.2" width="29.2" height="17.6" rx="1.6" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="320.8" y="113.2" width="2.6" height="17.6" fill="#2A9D8F"/>
+<rect x="355.0" y="113.2" width="25.0" height="17.6" rx="1.6" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="352.5" y="113.2" width="2.6" height="17.6" fill="#2A9D8F"/>
+<rect x="215.0" y="130.8" width="165.0" height="4.0" fill="#2A9D8F"/>
+<rect x="215.0" y="134.8" width="25.0" height="17.6" rx="1.6" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="242.5" y="134.8" width="22.3" height="17.6" rx="1.6" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="240.0" y="134.8" width="2.6" height="17.6" fill="#2A9D8F"/>
+<rect x="267.4" y="134.8" width="25.7" height="17.6" rx="1.6" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="264.8" y="134.8" width="2.6" height="17.6" fill="#2A9D8F"/>
+<rect x="295.6" y="134.8" width="25.4" height="17.6" rx="1.6" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="293.0" y="134.8" width="2.6" height="17.6" fill="#2A9D8F"/>
+<rect x="323.6" y="134.8" width="31.9" height="17.6" rx="1.6" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="321.0" y="134.8" width="2.6" height="17.6" fill="#2A9D8F"/>
+<rect x="358.0" y="134.8" width="22.0" height="17.6" rx="1.6" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="355.5" y="134.8" width="2.6" height="17.6" fill="#2A9D8F"/>
+<rect x="215.0" y="152.4" width="165.0" height="4.0" fill="#2A9D8F"/>
+<rect x="215.0" y="156.4" width="26.5" height="17.6" rx="1.6" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="244.1" y="156.4" width="21.9" height="17.6" rx="1.6" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="241.5" y="156.4" width="2.6" height="17.6" fill="#2A9D8F"/>
+<rect x="268.6" y="156.4" width="29.1" height="17.6" rx="1.6" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="266.0" y="156.4" width="2.6" height="17.6" fill="#2A9D8F"/>
+<rect x="300.2" y="156.4" width="19.7" height="17.6" rx="1.6" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="297.7" y="156.4" width="2.6" height="17.6" fill="#2A9D8F"/>
+<rect x="322.5" y="156.4" width="30.6" height="17.6" rx="1.6" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="319.9" y="156.4" width="2.6" height="17.6" fill="#2A9D8F"/>
+<rect x="355.6" y="156.4" width="24.4" height="17.6" rx="1.6" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="353.1" y="156.4" width="2.6" height="17.6" fill="#2A9D8F"/><text x="102" y="210" text-anchor="middle" font-size="18" font-weight="bold" fill="#000000" font-family="Helvetica, Arial, sans-serif">solid aragonite</text><text x="297" y="210" text-anchor="middle" font-size="18" font-weight="bold" fill="#000000" font-family="Helvetica, Arial, sans-serif">nacre</text><text x="297" y="230" text-anchor="middle" font-size="16" fill="#000000" font-family="Helvetica, Arial, sans-serif">tablets + organic layers</text></svg></div>
+<div class="step" id="s2" hidden><svg viewBox="0 0 400 250" width="100%" role="img" aria-label="A single row of flat, sand-colored aragonite tablets of slightly different widths." xmlns="http://www.w3.org/2000/svg" ><rect x="20.0" y="130.0" width="51.7" height="22.0" rx="2.0" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="74.1" y="130.0" width="65.3" height="22.0" rx="2.0" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="141.7" y="130.0" width="53.5" height="22.0" rx="2.0" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="197.6" y="130.0" width="60.4" height="22.0" rx="2.0" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="260.4" y="130.0" width="61.9" height="22.0" rx="2.0" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="324.7" y="130.0" width="55.3" height="22.0" rx="2.0" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/><line x1="170" y1="128" x2="150" y2="94" stroke="#000000" stroke-width="1"/><text x="150" y="90" text-anchor="start" font-size="18" fill="#000000" font-family="Helvetica, Arial, sans-serif">aragonite tablet</text></svg></div>
+<div class="step" id="s3" hidden><svg viewBox="0 0 400 250" width="100%" role="img" aria-label="Three rows of aragonite tablets with thin teal organic layers between the rows and between neighboring tablets." xmlns="http://www.w3.org/2000/svg" ><rect x="20.0" y="110.0" width="51.3" height="22.0" rx="2.0" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="74.5" y="110.0" width="64.5" height="22.0" rx="2.0" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="71.3" y="110.0" width="3.2" height="22.0" fill="#2A9D8F"/>
+<rect x="142.1" y="110.0" width="52.7" height="22.0" rx="2.0" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="138.9" y="110.0" width="3.2" height="22.0" fill="#2A9D8F"/>
+<rect x="198.0" y="110.0" width="59.6" height="22.0" rx="2.0" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="194.8" y="110.0" width="3.2" height="22.0" fill="#2A9D8F"/>
+<rect x="260.8" y="110.0" width="61.1" height="22.0" rx="2.0" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="257.6" y="110.0" width="3.2" height="22.0" fill="#2A9D8F"/>
+<rect x="325.1" y="110.0" width="54.9" height="22.0" rx="2.0" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="321.9" y="110.0" width="3.2" height="22.0" fill="#2A9D8F"/>
+<rect x="20.0" y="132.0" width="360.0" height="5.0" fill="#2A9D8F"/>
+<rect x="20.0" y="137.0" width="49.2" height="22.0" rx="2.0" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="72.4" y="137.0" width="60.2" height="22.0" rx="2.0" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="69.2" y="137.0" width="3.2" height="22.0" fill="#2A9D8F"/>
+<rect x="135.8" y="137.0" width="64.7" height="22.0" rx="2.0" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="132.6" y="137.0" width="3.2" height="22.0" fill="#2A9D8F"/>
+<rect x="203.6" y="137.0" width="49.9" height="22.0" rx="2.0" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="200.4" y="137.0" width="3.2" height="22.0" fill="#2A9D8F"/>
+<rect x="256.7" y="137.0" width="60.5" height="22.0" rx="2.0" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="253.5" y="137.0" width="3.2" height="22.0" fill="#2A9D8F"/>
+<rect x="320.4" y="137.0" width="59.6" height="22.0" rx="2.0" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="317.2" y="137.0" width="3.2" height="22.0" fill="#2A9D8F"/>
+<rect x="20.0" y="159.0" width="360.0" height="5.0" fill="#2A9D8F"/>
+<rect x="20.0" y="164.0" width="60.3" height="22.0" rx="2.0" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="83.5" y="164.0" width="54.5" height="22.0" rx="2.0" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="80.3" y="164.0" width="3.2" height="22.0" fill="#2A9D8F"/>
+<rect x="141.2" y="164.0" width="59.2" height="22.0" rx="2.0" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="138.0" y="164.0" width="3.2" height="22.0" fill="#2A9D8F"/>
+<rect x="203.6" y="164.0" width="52.5" height="22.0" rx="2.0" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="200.4" y="164.0" width="3.2" height="22.0" fill="#2A9D8F"/>
+<rect x="259.3" y="164.0" width="62.8" height="22.0" rx="2.0" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="256.1" y="164.0" width="3.2" height="22.0" fill="#2A9D8F"/>
+<rect x="325.3" y="164.0" width="54.7" height="22.0" rx="2.0" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="322.1" y="164.0" width="3.2" height="22.0" fill="#2A9D8F"/><line x1="170" y1="134.0" x2="150" y2="74" stroke="#000000" stroke-width="1"/><text x="150" y="70" text-anchor="start" font-size="18" fill="#000000" font-family="Helvetica, Arial, sans-serif">organic layer</text></svg></div>
+<div class="step" id="s4" hidden><svg viewBox="0 0 400 250" width="100%" role="img" aria-label="Six rows of tablets stacked into columns whose centers roughly line up, like uneven stacks of coins, with thin teal organic layers between every row and between neighboring tablets." xmlns="http://www.w3.org/2000/svg" ><rect x="20.0" y="62.0" width="51.3" height="22.0" rx="2.0" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="74.5" y="62.0" width="64.5" height="22.0" rx="2.0" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="71.3" y="62.0" width="3.2" height="22.0" fill="#2A9D8F"/>
+<rect x="142.1" y="62.0" width="52.7" height="22.0" rx="2.0" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="138.9" y="62.0" width="3.2" height="22.0" fill="#2A9D8F"/>
+<rect x="198.0" y="62.0" width="59.6" height="22.0" rx="2.0" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="194.8" y="62.0" width="3.2" height="22.0" fill="#2A9D8F"/>
+<rect x="260.8" y="62.0" width="61.1" height="22.0" rx="2.0" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="257.6" y="62.0" width="3.2" height="22.0" fill="#2A9D8F"/>
+<rect x="325.1" y="62.0" width="54.9" height="22.0" rx="2.0" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="321.9" y="62.0" width="3.2" height="22.0" fill="#2A9D8F"/>
+<rect x="20.0" y="84.0" width="360.0" height="5.0" fill="#2A9D8F"/>
+<rect x="20.0" y="89.0" width="49.2" height="22.0" rx="2.0" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="72.4" y="89.0" width="60.2" height="22.0" rx="2.0" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="69.2" y="89.0" width="3.2" height="22.0" fill="#2A9D8F"/>
+<rect x="135.8" y="89.0" width="64.7" height="22.0" rx="2.0" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="132.6" y="89.0" width="3.2" height="22.0" fill="#2A9D8F"/>
+<rect x="203.6" y="89.0" width="49.9" height="22.0" rx="2.0" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="200.4" y="89.0" width="3.2" height="22.0" fill="#2A9D8F"/>
+<rect x="256.7" y="89.0" width="60.5" height="22.0" rx="2.0" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="253.5" y="89.0" width="3.2" height="22.0" fill="#2A9D8F"/>
+<rect x="320.4" y="89.0" width="59.6" height="22.0" rx="2.0" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="317.2" y="89.0" width="3.2" height="22.0" fill="#2A9D8F"/>
+<rect x="20.0" y="111.0" width="360.0" height="5.0" fill="#2A9D8F"/>
+<rect x="20.0" y="116.0" width="60.3" height="22.0" rx="2.0" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="83.5" y="116.0" width="54.5" height="22.0" rx="2.0" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="80.3" y="116.0" width="3.2" height="22.0" fill="#2A9D8F"/>
+<rect x="141.2" y="116.0" width="59.2" height="22.0" rx="2.0" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="138.0" y="116.0" width="3.2" height="22.0" fill="#2A9D8F"/>
+<rect x="203.6" y="116.0" width="52.5" height="22.0" rx="2.0" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="200.4" y="116.0" width="3.2" height="22.0" fill="#2A9D8F"/>
+<rect x="259.3" y="116.0" width="62.8" height="22.0" rx="2.0" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="256.1" y="116.0" width="3.2" height="22.0" fill="#2A9D8F"/>
+<rect x="325.3" y="116.0" width="54.7" height="22.0" rx="2.0" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="322.1" y="116.0" width="3.2" height="22.0" fill="#2A9D8F"/>
+<rect x="20.0" y="138.0" width="360.0" height="5.0" fill="#2A9D8F"/>
+<rect x="20.0" y="143.0" width="50.2" height="22.0" rx="2.0" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="73.4" y="143.0" width="66.6" height="22.0" rx="2.0" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="70.2" y="143.0" width="3.2" height="22.0" fill="#2A9D8F"/>
+<rect x="143.2" y="143.0" width="57.6" height="22.0" rx="2.0" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="140.0" y="143.0" width="3.2" height="22.0" fill="#2A9D8F"/>
+<rect x="204.0" y="143.0" width="52.7" height="22.0" rx="2.0" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="200.8" y="143.0" width="3.2" height="22.0" fill="#2A9D8F"/>
+<rect x="259.9" y="143.0" width="63.4" height="22.0" rx="2.0" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="256.7" y="143.0" width="3.2" height="22.0" fill="#2A9D8F"/>
+<rect x="326.5" y="143.0" width="53.5" height="22.0" rx="2.0" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="323.3" y="143.0" width="3.2" height="22.0" fill="#2A9D8F"/>
+<rect x="20.0" y="165.0" width="360.0" height="5.0" fill="#2A9D8F"/>
+<rect x="20.0" y="170.0" width="56.5" height="22.0" rx="2.0" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="79.7" y="170.0" width="53.5" height="22.0" rx="2.0" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="76.5" y="170.0" width="3.2" height="22.0" fill="#2A9D8F"/>
+<rect x="136.4" y="170.0" width="63.1" height="22.0" rx="2.0" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="133.2" y="170.0" width="3.2" height="22.0" fill="#2A9D8F"/>
+<rect x="202.7" y="170.0" width="54.8" height="22.0" rx="2.0" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="199.5" y="170.0" width="3.2" height="22.0" fill="#2A9D8F"/>
+<rect x="260.7" y="170.0" width="57.3" height="22.0" rx="2.0" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="257.5" y="170.0" width="3.2" height="22.0" fill="#2A9D8F"/>
+<rect x="321.2" y="170.0" width="58.8" height="22.0" rx="2.0" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="318.0" y="170.0" width="3.2" height="22.0" fill="#2A9D8F"/>
+<rect x="20.0" y="192.0" width="360.0" height="5.0" fill="#2A9D8F"/>
+<rect x="20.0" y="197.0" width="48.8" height="22.0" rx="2.0" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="72.0" y="197.0" width="70.8" height="22.0" rx="2.0" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="68.8" y="197.0" width="3.2" height="22.0" fill="#2A9D8F"/>
+<rect x="146.0" y="197.0" width="50.1" height="22.0" rx="2.0" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="142.8" y="197.0" width="3.2" height="22.0" fill="#2A9D8F"/>
+<rect x="199.3" y="197.0" width="59.8" height="22.0" rx="2.0" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="196.1" y="197.0" width="3.2" height="22.0" fill="#2A9D8F"/>
+<rect x="262.2" y="197.0" width="62.7" height="22.0" rx="2.0" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="259.0" y="197.0" width="3.2" height="22.0" fill="#2A9D8F"/>
+<rect x="328.1" y="197.0" width="51.9" height="22.0" rx="2.0" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="324.9" y="197.0" width="3.2" height="22.0" fill="#2A9D8F"/><line x1="70" y1="86.5" x2="30" y2="40" stroke="#000000" stroke-width="1"/><text x="30" y="36" text-anchor="start" font-size="18" fill="#000000" font-family="Helvetica, Arial, sans-serif">organic layer</text><line x1="225" y1="68.0" x2="230" y2="40" stroke="#000000" stroke-width="1"/><text x="230" y="36" text-anchor="start" font-size="18" fill="#000000" font-family="Helvetica, Arial, sans-serif">aragonite tablet</text></svg></div>
+<div class="step" id="s5" hidden><svg viewBox="0 0 400 250" width="100%" role="img" aria-label="A solid block of aragonite with a crack running across it along a fairly direct path." xmlns="http://www.w3.org/2000/svg" ><rect x="20" y="62" width="360" height="157" rx="3" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.8"/><path d="M 20.0 140.0 L 60.0 139.7 L 100.0 140.4 L 140.0 142.5 L 180.0 139.8 L 220.0 140.0 L 260.0 140.5 L 300.0 138.1 L 340.0 140.1 L 380.0 140.0" fill="none" stroke="#9B2226" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" class="cc"/><line x1="240" y1="138" x2="250" y2="44" stroke="#000000" stroke-width="1"/><text x="250" y="40" text-anchor="start" font-size="18" fill="#000000" font-family="Helvetica, Arial, sans-serif">crack</text></svg></div>
+<div class="step" id="s6" hidden><svg viewBox="0 0 400 250" width="100%" role="img" aria-label="The stacked nacre structure with a dark red crack entering from the left along an organic layer, stepping up through a gap between tablets, running along a higher layer, cutting down through one tablet, and continuing to the right." xmlns="http://www.w3.org/2000/svg" ><rect x="20.0" y="62.0" width="51.3" height="22.0" rx="2.0" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="74.5" y="62.0" width="64.5" height="22.0" rx="2.0" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="71.3" y="62.0" width="3.2" height="22.0" fill="#2A9D8F"/>
+<rect x="142.1" y="62.0" width="52.7" height="22.0" rx="2.0" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="138.9" y="62.0" width="3.2" height="22.0" fill="#2A9D8F"/>
+<rect x="198.0" y="62.0" width="59.6" height="22.0" rx="2.0" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="194.8" y="62.0" width="3.2" height="22.0" fill="#2A9D8F"/>
+<rect x="260.8" y="62.0" width="61.1" height="22.0" rx="2.0" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="257.6" y="62.0" width="3.2" height="22.0" fill="#2A9D8F"/>
+<rect x="325.1" y="62.0" width="54.9" height="22.0" rx="2.0" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="321.9" y="62.0" width="3.2" height="22.0" fill="#2A9D8F"/>
+<rect x="20.0" y="84.0" width="360.0" height="5.0" fill="#2A9D8F"/>
+<rect x="20.0" y="89.0" width="49.2" height="22.0" rx="2.0" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="72.4" y="89.0" width="60.2" height="22.0" rx="2.0" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="69.2" y="89.0" width="3.2" height="22.0" fill="#2A9D8F"/>
+<rect x="135.8" y="89.0" width="64.7" height="22.0" rx="2.0" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="132.6" y="89.0" width="3.2" height="22.0" fill="#2A9D8F"/>
+<rect x="203.6" y="89.0" width="49.9" height="22.0" rx="2.0" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="200.4" y="89.0" width="3.2" height="22.0" fill="#2A9D8F"/>
+<rect x="256.7" y="89.0" width="60.5" height="22.0" rx="2.0" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="253.5" y="89.0" width="3.2" height="22.0" fill="#2A9D8F"/>
+<rect x="320.4" y="89.0" width="59.6" height="22.0" rx="2.0" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="317.2" y="89.0" width="3.2" height="22.0" fill="#2A9D8F"/>
+<rect x="20.0" y="111.0" width="360.0" height="5.0" fill="#2A9D8F"/>
+<rect x="20.0" y="116.0" width="60.3" height="22.0" rx="2.0" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="83.5" y="116.0" width="54.5" height="22.0" rx="2.0" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="80.3" y="116.0" width="3.2" height="22.0" fill="#2A9D8F"/>
+<rect x="141.2" y="116.0" width="59.2" height="22.0" rx="2.0" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="138.0" y="116.0" width="3.2" height="22.0" fill="#2A9D8F"/>
+<rect x="203.6" y="116.0" width="52.5" height="22.0" rx="2.0" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="200.4" y="116.0" width="3.2" height="22.0" fill="#2A9D8F"/>
+<rect x="259.3" y="116.0" width="62.8" height="22.0" rx="2.0" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="256.1" y="116.0" width="3.2" height="22.0" fill="#2A9D8F"/>
+<rect x="325.3" y="116.0" width="54.7" height="22.0" rx="2.0" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="322.1" y="116.0" width="3.2" height="22.0" fill="#2A9D8F"/>
+<rect x="20.0" y="138.0" width="360.0" height="5.0" fill="#2A9D8F"/>
+<rect x="20.0" y="143.0" width="50.2" height="22.0" rx="2.0" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="73.4" y="143.0" width="66.6" height="22.0" rx="2.0" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="70.2" y="143.0" width="3.2" height="22.0" fill="#2A9D8F"/>
+<rect x="143.2" y="143.0" width="57.6" height="22.0" rx="2.0" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="140.0" y="143.0" width="3.2" height="22.0" fill="#2A9D8F"/>
+<rect x="204.0" y="143.0" width="52.7" height="22.0" rx="2.0" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="200.8" y="143.0" width="3.2" height="22.0" fill="#2A9D8F"/>
+<rect x="259.9" y="143.0" width="63.4" height="22.0" rx="2.0" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="256.7" y="143.0" width="3.2" height="22.0" fill="#2A9D8F"/>
+<rect x="326.5" y="143.0" width="53.5" height="22.0" rx="2.0" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="323.3" y="143.0" width="3.2" height="22.0" fill="#2A9D8F"/>
+<rect x="20.0" y="165.0" width="360.0" height="5.0" fill="#2A9D8F"/>
+<rect x="20.0" y="170.0" width="56.5" height="22.0" rx="2.0" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="79.7" y="170.0" width="53.5" height="22.0" rx="2.0" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="76.5" y="170.0" width="3.2" height="22.0" fill="#2A9D8F"/>
+<rect x="136.4" y="170.0" width="63.1" height="22.0" rx="2.0" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="133.2" y="170.0" width="3.2" height="22.0" fill="#2A9D8F"/>
+<rect x="202.7" y="170.0" width="54.8" height="22.0" rx="2.0" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="199.5" y="170.0" width="3.2" height="22.0" fill="#2A9D8F"/>
+<rect x="260.7" y="170.0" width="57.3" height="22.0" rx="2.0" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="257.5" y="170.0" width="3.2" height="22.0" fill="#2A9D8F"/>
+<rect x="321.2" y="170.0" width="58.8" height="22.0" rx="2.0" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="318.0" y="170.0" width="3.2" height="22.0" fill="#2A9D8F"/>
+<rect x="20.0" y="192.0" width="360.0" height="5.0" fill="#2A9D8F"/>
+<rect x="20.0" y="197.0" width="48.8" height="22.0" rx="2.0" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="72.0" y="197.0" width="70.8" height="22.0" rx="2.0" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="68.8" y="197.0" width="3.2" height="22.0" fill="#2A9D8F"/>
+<rect x="146.0" y="197.0" width="50.1" height="22.0" rx="2.0" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="142.8" y="197.0" width="3.2" height="22.0" fill="#2A9D8F"/>
+<rect x="199.3" y="197.0" width="59.8" height="22.0" rx="2.0" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="196.1" y="197.0" width="3.2" height="22.0" fill="#2A9D8F"/>
+<rect x="262.2" y="197.0" width="62.7" height="22.0" rx="2.0" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="259.0" y="197.0" width="3.2" height="22.0" fill="#2A9D8F"/>
+<rect x="328.1" y="197.0" width="51.9" height="22.0" rx="2.0" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="324.9" y="197.0" width="3.2" height="22.0" fill="#2A9D8F"/><path d="M 20.0 167.5 L 141.6 167.5 L 141.6 140.5 L 244.3 140.5 L 262.3 167.5 L 380.0 167.5" fill="none" stroke="#9B2226" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" class="cc"/><line x1="330" y1="167.5" x2="250" y2="40" stroke="#000000" stroke-width="1"/><text x="250" y="36" text-anchor="start" font-size="18" fill="#000000" font-family="Helvetica, Arial, sans-serif">crack path</text></svg></div>
+<div class="step" id="s7" hidden><svg viewBox="0 0 400 250" width="100%" role="img" aria-label="A small block of nacre beside three statements. Tablets slide. Layers stretch. Cracks turn aside." xmlns="http://www.w3.org/2000/svg" ><rect x="20.0" y="60.0" width="27.6" height="18.7" rx="1.7" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="50.3" y="60.0" width="30.2" height="18.7" rx="1.7" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="47.6" y="60.0" width="2.7" height="18.7" fill="#2A9D8F"/>
+<rect x="83.3" y="60.0" width="26.7" height="18.7" rx="1.7" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="80.6" y="60.0" width="2.7" height="18.7" fill="#2A9D8F"/>
+<rect x="112.7" y="60.0" width="28.5" height="18.7" rx="1.7" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="110.0" y="60.0" width="2.7" height="18.7" fill="#2A9D8F"/>
+<rect x="143.9" y="60.0" width="27.7" height="18.7" rx="1.7" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="141.2" y="60.0" width="2.7" height="18.7" fill="#2A9D8F"/>
+<rect x="174.3" y="60.0" width="25.7" height="18.7" rx="1.7" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="171.6" y="60.0" width="2.7" height="18.7" fill="#2A9D8F"/>
+<rect x="20.0" y="78.7" width="180.0" height="4.2" fill="#2A9D8F"/>
+<rect x="20.0" y="83.0" width="30.0" height="18.7" rx="1.7" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="52.7" y="83.0" width="22.1" height="18.7" rx="1.7" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="50.0" y="83.0" width="2.7" height="18.7" fill="#2A9D8F"/>
+<rect x="77.6" y="83.0" width="29.8" height="18.7" rx="1.7" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="74.9" y="83.0" width="2.7" height="18.7" fill="#2A9D8F"/>
+<rect x="110.1" y="83.0" width="31.1" height="18.7" rx="1.7" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="107.4" y="83.0" width="2.7" height="18.7" fill="#2A9D8F"/>
+<rect x="143.9" y="83.0" width="26.9" height="18.7" rx="1.7" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="141.2" y="83.0" width="2.7" height="18.7" fill="#2A9D8F"/>
+<rect x="173.6" y="83.0" width="26.4" height="18.7" rx="1.7" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="170.8" y="83.0" width="2.7" height="18.7" fill="#2A9D8F"/>
+<rect x="20.0" y="101.7" width="180.0" height="4.2" fill="#2A9D8F"/>
+<rect x="20.0" y="105.9" width="29.8" height="18.7" rx="1.7" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="52.6" y="105.9" width="23.0" height="18.7" rx="1.7" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="49.8" y="105.9" width="2.7" height="18.7" fill="#2A9D8F"/>
+<rect x="78.3" y="105.9" width="29.1" height="18.7" rx="1.7" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="75.5" y="105.9" width="2.7" height="18.7" fill="#2A9D8F"/>
+<rect x="110.1" y="105.9" width="25.5" height="18.7" rx="1.7" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="107.4" y="105.9" width="2.7" height="18.7" fill="#2A9D8F"/>
+<rect x="138.3" y="105.9" width="31.7" height="18.7" rx="1.7" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="135.6" y="105.9" width="2.7" height="18.7" fill="#2A9D8F"/>
+<rect x="172.7" y="105.9" width="27.3" height="18.7" rx="1.7" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="170.0" y="105.9" width="2.7" height="18.7" fill="#2A9D8F"/>
+<rect x="20.0" y="124.6" width="180.0" height="4.2" fill="#2A9D8F"/>
+<rect x="20.0" y="128.8" width="27.2" height="18.7" rx="1.7" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="50.0" y="128.8" width="24.8" height="18.7" rx="1.7" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="47.2" y="128.8" width="2.7" height="18.7" fill="#2A9D8F"/>
+<rect x="77.5" y="128.8" width="27.9" height="18.7" rx="1.7" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="74.7" y="128.8" width="2.7" height="18.7" fill="#2A9D8F"/>
+<rect x="108.1" y="128.8" width="27.8" height="18.7" rx="1.7" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="105.4" y="128.8" width="2.7" height="18.7" fill="#2A9D8F"/>
+<rect x="138.6" y="128.8" width="34.4" height="18.7" rx="1.7" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="135.9" y="128.8" width="2.7" height="18.7" fill="#2A9D8F"/>
+<rect x="175.7" y="128.8" width="24.3" height="18.7" rx="1.7" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="173.0" y="128.8" width="2.7" height="18.7" fill="#2A9D8F"/>
+<rect x="20.0" y="147.6" width="180.0" height="4.2" fill="#2A9D8F"/>
+<rect x="20.0" y="151.8" width="28.8" height="18.7" rx="1.7" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="51.5" y="151.8" width="24.4" height="18.7" rx="1.7" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="48.8" y="151.8" width="2.7" height="18.7" fill="#2A9D8F"/>
+<rect x="78.6" y="151.8" width="31.4" height="18.7" rx="1.7" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="75.9" y="151.8" width="2.7" height="18.7" fill="#2A9D8F"/>
+<rect x="112.7" y="151.8" width="22.0" height="18.7" rx="1.7" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="110.0" y="151.8" width="2.7" height="18.7" fill="#2A9D8F"/>
+<rect x="137.5" y="151.8" width="33.1" height="18.7" rx="1.7" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="134.8" y="151.8" width="2.7" height="18.7" fill="#2A9D8F"/>
+<rect x="173.3" y="151.8" width="26.7" height="18.7" rx="1.7" fill="#E8D5AA" stroke="#9C8050" stroke-width="0.6"/>
+<rect x="170.6" y="151.8" width="2.7" height="18.7" fill="#2A9D8F"/><text x="220" y="95" font-size="17" font-weight="bold" fill="#000000" font-family="Helvetica, Arial, sans-serif">Tablets slide.</text><text x="220" y="130" font-size="17" font-weight="bold" fill="#000000" font-family="Helvetica, Arial, sans-serif">Layers stretch.</text><text x="220" y="165" font-size="17" font-weight="bold" fill="#000000" font-family="Helvetica, Arial, sans-serif">Cracks turn aside.</text></svg></div>
+  </div>
+  <div class="cap" aria-live="polite">
+    <h2 id="xhead"></h2>
+    <p id="xcap"></p>
+    <p class="count" id="xcount"></p>
+  </div>
+  <div class="nav">
+    <button id="xprev" type="button">&#8592; Back</button>
+    <div class="dots" id="xdots" aria-hidden="true"></div>
+    <button id="xnext" type="button">Forward &#8594;</button>
+  </div>
+  <p class="tag">Environmental Science through Nature&#8217;s Genius</p>
 </div>
-
-<div id="s2" style="display:none">
-<svg width="100%" viewBox="0 0 660 240" role="img"><title>Step 2</title>
-  <text x="330" y="22" text-anchor="middle" font-size="14" font-weight="500" fill="#17324D" font-family="sans-serif">Start: the first row of aragonite tablets</text>
-  <rect x="124" y="180" width="62" height="20" rx="3" fill="#C8A86A" stroke="#8B6A30" stroke-width="0.5"/>
-  <rect x="194" y="180" width="62" height="20" rx="3" fill="#C8A86A" stroke="#8B6A30" stroke-width="0.5"/>
-  <rect x="264" y="180" width="62" height="20" rx="3" fill="#C8A86A" stroke="#8B6A30" stroke-width="0.5"/>
-  <rect x="334" y="180" width="62" height="20" rx="3" fill="#C8A86A" stroke="#8B6A30" stroke-width="0.5"/>
-  <rect x="404" y="180" width="62" height="20" rx="3" fill="#C8A86A" stroke="#8B6A30" stroke-width="0.5"/>
-  <line x1="330" y1="175" x2="330" y2="155" stroke="#8B6A30" stroke-width="0.8" stroke-dasharray="3 2"/>
-  <text x="330" y="149" text-anchor="middle" font-size="11" fill="#8B6A30" font-family="sans-serif">aragonite tablets</text>
-</svg>
-</div>
-
-<div id="s3" style="display:none">
-<svg width="100%" viewBox="0 0 660 240" role="img"><title>Step 3</title>
-  <text x="330" y="22" text-anchor="middle" font-size="14" font-weight="500" fill="#17324D" font-family="sans-serif">A protein layer is added on top</text>
-  <rect x="124" y="180" width="62" height="20" rx="3" fill="#C8A86A" stroke="#8B6A30" stroke-width="0.5"/>
-  <rect x="194" y="180" width="62" height="20" rx="3" fill="#C8A86A" stroke="#8B6A30" stroke-width="0.5"/>
-  <rect x="264" y="180" width="62" height="20" rx="3" fill="#C8A86A" stroke="#8B6A30" stroke-width="0.5"/>
-  <rect x="334" y="180" width="62" height="20" rx="3" fill="#C8A86A" stroke="#8B6A30" stroke-width="0.5"/>
-  <rect x="404" y="180" width="62" height="20" rx="3" fill="#C8A86A" stroke="#8B6A30" stroke-width="0.5"/>
-  <rect x="124" y="170" width="342" height="8" rx="1" fill="#7F77DD" stroke="#3C3489" stroke-width="0.5"/>
-  <line x1="330" y1="165" x2="330" y2="147" stroke="#3C3489" stroke-width="0.8" stroke-dasharray="3 2"/>
-  <text x="330" y="141" text-anchor="middle" font-size="11" fill="#3C3489" font-family="sans-serif">protein mortar layer (nanometer-thin, flexible)</text>
-  <line x1="330" y1="185" x2="330" y2="208" stroke="#8B6A30" stroke-width="0.8" stroke-dasharray="3 2"/>
-  <text x="330" y="218" text-anchor="middle" font-size="11" fill="#8B6A30" font-family="sans-serif">aragonite tablets</text>
-</svg>
-</div>
-
-<div id="s4" style="display:none">
-<svg width="100%" viewBox="0 0 660 270" role="img"><title>Step 4</title>
-  <text x="280" y="18" text-anchor="middle" font-size="14" font-weight="500" fill="#17324D" font-family="sans-serif">Alternating layers, each row offset like bricks in a wall</text>
-  <rect x="44"  y="222" width="60" height="18" rx="2" fill="#C8A86A" stroke="#8B6A30" stroke-width="0.5"/>
-  <rect x="112" y="222" width="60" height="18" rx="2" fill="#C8A86A" stroke="#8B6A30" stroke-width="0.5"/>
-  <rect x="180" y="222" width="60" height="18" rx="2" fill="#C8A86A" stroke="#8B6A30" stroke-width="0.5"/>
-  <rect x="248" y="222" width="60" height="18" rx="2" fill="#C8A86A" stroke="#8B6A30" stroke-width="0.5"/>
-  <rect x="316" y="222" width="60" height="18" rx="2" fill="#C8A86A" stroke="#8B6A30" stroke-width="0.5"/>
-  <rect x="44"  y="212" width="332" height="8" rx="1" fill="#7F77DD" stroke="#3C3489" stroke-width="0.5"/>
-  <rect x="78"  y="190" width="60" height="18" rx="2" fill="#C8A86A" stroke="#8B6A30" stroke-width="0.5"/>
-  <rect x="146" y="190" width="60" height="18" rx="2" fill="#C8A86A" stroke="#8B6A30" stroke-width="0.5"/>
-  <rect x="214" y="190" width="60" height="18" rx="2" fill="#C8A86A" stroke="#8B6A30" stroke-width="0.5"/>
-  <rect x="282" y="190" width="60" height="18" rx="2" fill="#C8A86A" stroke="#8B6A30" stroke-width="0.5"/>
-  <rect x="350" y="190" width="60" height="18" rx="2" fill="#C8A86A" stroke="#8B6A30" stroke-width="0.5"/>
-  <rect x="44"  y="180" width="332" height="8" rx="1" fill="#7F77DD" stroke="#3C3489" stroke-width="0.5"/>
-  <rect x="44"  y="158" width="60" height="18" rx="2" fill="#C8A86A" stroke="#8B6A30" stroke-width="0.5"/>
-  <rect x="112" y="158" width="60" height="18" rx="2" fill="#C8A86A" stroke="#8B6A30" stroke-width="0.5"/>
-  <rect x="180" y="158" width="60" height="18" rx="2" fill="#C8A86A" stroke="#8B6A30" stroke-width="0.5"/>
-  <rect x="248" y="158" width="60" height="18" rx="2" fill="#C8A86A" stroke="#8B6A30" stroke-width="0.5"/>
-  <rect x="316" y="158" width="60" height="18" rx="2" fill="#C8A86A" stroke="#8B6A30" stroke-width="0.5"/>
-  <rect x="44"  y="148" width="332" height="8" rx="1" fill="#7F77DD" stroke="#3C3489" stroke-width="0.5"/>
-  <rect x="78"  y="126" width="60" height="18" rx="2" fill="#C8A86A" stroke="#8B6A30" stroke-width="0.5"/>
-  <rect x="146" y="126" width="60" height="18" rx="2" fill="#C8A86A" stroke="#8B6A30" stroke-width="0.5"/>
-  <rect x="214" y="126" width="60" height="18" rx="2" fill="#C8A86A" stroke="#8B6A30" stroke-width="0.5"/>
-  <rect x="282" y="126" width="60" height="18" rx="2" fill="#C8A86A" stroke="#8B6A30" stroke-width="0.5"/>
-  <rect x="350" y="126" width="60" height="18" rx="2" fill="#C8A86A" stroke="#8B6A30" stroke-width="0.5"/>
-  <rect x="44"  y="116" width="332" height="8" rx="1" fill="#7F77DD" stroke="#3C3489" stroke-width="0.5"/>
-  <rect x="44"  y="94"  width="60" height="18" rx="2" fill="#C8A86A" stroke="#8B6A30" stroke-width="0.5"/>
-  <rect x="112" y="94"  width="60" height="18" rx="2" fill="#C8A86A" stroke="#8B6A30" stroke-width="0.5"/>
-  <rect x="180" y="94"  width="60" height="18" rx="2" fill="#C8A86A" stroke="#8B6A30" stroke-width="0.5"/>
-  <rect x="248" y="94"  width="60" height="18" rx="2" fill="#C8A86A" stroke="#8B6A30" stroke-width="0.5"/>
-  <rect x="316" y="94"  width="60" height="18" rx="2" fill="#C8A86A" stroke="#8B6A30" stroke-width="0.5"/>
-  <rect x="44"  y="84"  width="332" height="8" rx="1" fill="#7F77DD" stroke="#3C3489" stroke-width="0.5"/>
-  <rect x="78"  y="62"  width="60" height="18" rx="2" fill="#C8A86A" stroke="#8B6A30" stroke-width="0.5"/>
-  <rect x="146" y="62"  width="60" height="18" rx="2" fill="#C8A86A" stroke="#8B6A30" stroke-width="0.5"/>
-  <rect x="214" y="62"  width="60" height="18" rx="2" fill="#C8A86A" stroke="#8B6A30" stroke-width="0.5"/>
-  <rect x="282" y="62"  width="60" height="18" rx="2" fill="#C8A86A" stroke="#8B6A30" stroke-width="0.5"/>
-  <rect x="350" y="62"  width="60" height="18" rx="2" fill="#C8A86A" stroke="#8B6A30" stroke-width="0.5"/>
-  <line x1="390" y1="182" x2="408" y2="182" stroke="#3C3489" stroke-width="0.6" stroke-dasharray="3 2"/>
-  <text x="412" y="186" font-size="11" fill="#3C3489" font-family="sans-serif">protein mortar</text>
-  <line x1="390" y1="205" x2="408" y2="205" stroke="#8B6A30" stroke-width="0.6" stroke-dasharray="3 2"/>
-  <text x="412" y="209" font-size="11" fill="#8B6A30" font-family="sans-serif">aragonite tablet</text>
-</svg>
-</div>
-
-<div id="s5" style="display:none">
-<svg width="100%" viewBox="0 0 660 240" role="img"><title>Step 5: crack in chalk</title>
-  <text x="330" y="20" text-anchor="middle" font-size="14" font-weight="500" fill="#712B13" font-family="sans-serif">Crack in chalk: travels straight through</text>
-  <rect x="44" y="32" width="572" height="136" rx="6" fill="#EDEAE0" stroke="#9A9480" stroke-width="1"/>
-  <rect x="56" y="42" width="54" height="14" rx="2" fill="#D8D4C4" stroke="#A09880" stroke-width="0.4"/>
-  <rect x="116" y="42" width="54" height="14" rx="2" fill="#D8D4C4" stroke="#A09880" stroke-width="0.4"/>
-  <rect x="176" y="42" width="54" height="14" rx="2" fill="#D8D4C4" stroke="#A09880" stroke-width="0.4"/>
-  <rect x="236" y="42" width="54" height="14" rx="2" fill="#D8D4C4" stroke="#A09880" stroke-width="0.4"/>
-  <rect x="296" y="42" width="54" height="14" rx="2" fill="#D8D4C4" stroke="#A09880" stroke-width="0.4"/>
-  <rect x="356" y="42" width="54" height="14" rx="2" fill="#D8D4C4" stroke="#A09880" stroke-width="0.4"/>
-  <rect x="416" y="42" width="54" height="14" rx="2" fill="#D8D4C4" stroke="#A09880" stroke-width="0.4"/>
-  <rect x="476" y="42" width="54" height="14" rx="2" fill="#D8D4C4" stroke="#A09880" stroke-width="0.4"/>
-  <rect x="536" y="42" width="54" height="14" rx="2" fill="#D8D4C4" stroke="#A09880" stroke-width="0.4"/>
-  <rect x="56" y="64" width="54" height="14" rx="2" fill="#D8D4C4" stroke="#A09880" stroke-width="0.4"/>
-  <rect x="116" y="64" width="54" height="14" rx="2" fill="#D8D4C4" stroke="#A09880" stroke-width="0.4"/>
-  <rect x="176" y="64" width="54" height="14" rx="2" fill="#D8D4C4" stroke="#A09880" stroke-width="0.4"/>
-  <rect x="236" y="64" width="54" height="14" rx="2" fill="#D8D4C4" stroke="#A09880" stroke-width="0.4"/>
-  <rect x="296" y="64" width="54" height="14" rx="2" fill="#D8D4C4" stroke="#A09880" stroke-width="0.4"/>
-  <rect x="356" y="64" width="54" height="14" rx="2" fill="#D8D4C4" stroke="#A09880" stroke-width="0.4"/>
-  <rect x="416" y="64" width="54" height="14" rx="2" fill="#D8D4C4" stroke="#A09880" stroke-width="0.4"/>
-  <rect x="476" y="64" width="54" height="14" rx="2" fill="#D8D4C4" stroke="#A09880" stroke-width="0.4"/>
-  <rect x="536" y="64" width="54" height="14" rx="2" fill="#D8D4C4" stroke="#A09880" stroke-width="0.4"/>
-  <rect x="56" y="86" width="54" height="14" rx="2" fill="#D8D4C4" stroke="#A09880" stroke-width="0.4"/>
-  <rect x="116" y="86" width="54" height="14" rx="2" fill="#D8D4C4" stroke="#A09880" stroke-width="0.4"/>
-  <rect x="176" y="86" width="54" height="14" rx="2" fill="#D8D4C4" stroke="#A09880" stroke-width="0.4"/>
-  <rect x="236" y="86" width="54" height="14" rx="2" fill="#D8D4C4" stroke="#A09880" stroke-width="0.4"/>
-  <rect x="296" y="86" width="54" height="14" rx="2" fill="#D8D4C4" stroke="#A09880" stroke-width="0.4"/>
-  <rect x="356" y="86" width="54" height="14" rx="2" fill="#D8D4C4" stroke="#A09880" stroke-width="0.4"/>
-  <rect x="416" y="86" width="54" height="14" rx="2" fill="#D8D4C4" stroke="#A09880" stroke-width="0.4"/>
-  <rect x="476" y="86" width="54" height="14" rx="2" fill="#D8D4C4" stroke="#A09880" stroke-width="0.4"/>
-  <rect x="536" y="86" width="54" height="14" rx="2" fill="#D8D4C4" stroke="#A09880" stroke-width="0.4"/>
-  <rect x="56" y="108" width="54" height="14" rx="2" fill="#D8D4C4" stroke="#A09880" stroke-width="0.4"/>
-  <rect x="116" y="108" width="54" height="14" rx="2" fill="#D8D4C4" stroke="#A09880" stroke-width="0.4"/>
-  <rect x="176" y="108" width="54" height="14" rx="2" fill="#D8D4C4" stroke="#A09880" stroke-width="0.4"/>
-  <rect x="236" y="108" width="54" height="14" rx="2" fill="#D8D4C4" stroke="#A09880" stroke-width="0.4"/>
-  <rect x="296" y="108" width="54" height="14" rx="2" fill="#D8D4C4" stroke="#A09880" stroke-width="0.4"/>
-  <rect x="356" y="108" width="54" height="14" rx="2" fill="#D8D4C4" stroke="#A09880" stroke-width="0.4"/>
-  <rect x="416" y="108" width="54" height="14" rx="2" fill="#D8D4C4" stroke="#A09880" stroke-width="0.4"/>
-  <rect x="476" y="108" width="54" height="14" rx="2" fill="#D8D4C4" stroke="#A09880" stroke-width="0.4"/>
-  <rect x="536" y="108" width="54" height="14" rx="2" fill="#D8D4C4" stroke="#A09880" stroke-width="0.4"/>
-  <line x1="44" y1="100" x2="616" y2="100" stroke="#D85A30" stroke-width="3.5" stroke-linecap="round" class="cc"/>
-</svg>
-</div>
-
-<div id="s6" style="display:none">
-<svg width="100%" viewBox="0 0 660 270" role="img"><title>Step 6: crack in abalone shell</title>
-  <text x="280" y="16" text-anchor="middle" font-size="13" font-weight="500" fill="#085041" font-family="sans-serif">Crack in abalone shell: follows protein layers, steps through tablet gaps</text>
-  <rect x="44"  y="222" width="60" height="18" rx="2" fill="#C8A86A" stroke="#8B6A30" stroke-width="0.5"/>
-  <rect x="112" y="222" width="60" height="18" rx="2" fill="#C8A86A" stroke="#8B6A30" stroke-width="0.5"/>
-  <rect x="180" y="222" width="60" height="18" rx="2" fill="#C8A86A" stroke="#8B6A30" stroke-width="0.5"/>
-  <rect x="248" y="222" width="60" height="18" rx="2" fill="#C8A86A" stroke="#8B6A30" stroke-width="0.5"/>
-  <rect x="316" y="222" width="60" height="18" rx="2" fill="#C8A86A" stroke="#8B6A30" stroke-width="0.5"/>
-  <rect x="44"  y="212" width="332" height="8" rx="1" fill="#7F77DD" stroke="#3C3489" stroke-width="0.5"/>
-  <rect x="78"  y="190" width="60" height="18" rx="2" fill="#C8A86A" stroke="#8B6A30" stroke-width="0.5"/>
-  <rect x="146" y="190" width="60" height="18" rx="2" fill="#C8A86A" stroke="#8B6A30" stroke-width="0.5"/>
-  <rect x="214" y="190" width="60" height="18" rx="2" fill="#C8A86A" stroke="#8B6A30" stroke-width="0.5"/>
-  <rect x="282" y="190" width="60" height="18" rx="2" fill="#C8A86A" stroke="#8B6A30" stroke-width="0.5"/>
-  <rect x="350" y="190" width="60" height="18" rx="2" fill="#C8A86A" stroke="#8B6A30" stroke-width="0.5"/>
-  <rect x="44"  y="180" width="332" height="8" rx="1" fill="#7F77DD" stroke="#3C3489" stroke-width="0.5"/>
-  <rect x="44"  y="158" width="60" height="18" rx="2" fill="#C8A86A" stroke="#8B6A30" stroke-width="0.5"/>
-  <rect x="112" y="158" width="60" height="18" rx="2" fill="#C8A86A" stroke="#8B6A30" stroke-width="0.5"/>
-  <rect x="180" y="158" width="60" height="18" rx="2" fill="#C8A86A" stroke="#8B6A30" stroke-width="0.5"/>
-  <rect x="248" y="158" width="60" height="18" rx="2" fill="#C8A86A" stroke="#8B6A30" stroke-width="0.5"/>
-  <rect x="316" y="158" width="60" height="18" rx="2" fill="#C8A86A" stroke="#8B6A30" stroke-width="0.5"/>
-  <rect x="44"  y="148" width="332" height="8" rx="1" fill="#7F77DD" stroke="#3C3489" stroke-width="0.5"/>
-  <rect x="78"  y="126" width="60" height="18" rx="2" fill="#C8A86A" stroke="#8B6A30" stroke-width="0.5"/>
-  <rect x="146" y="126" width="60" height="18" rx="2" fill="#C8A86A" stroke="#8B6A30" stroke-width="0.5"/>
-  <rect x="214" y="126" width="60" height="18" rx="2" fill="#C8A86A" stroke="#8B6A30" stroke-width="0.5"/>
-  <rect x="282" y="126" width="60" height="18" rx="2" fill="#C8A86A" stroke="#8B6A30" stroke-width="0.5"/>
-  <rect x="350" y="126" width="60" height="18" rx="2" fill="#C8A86A" stroke="#8B6A30" stroke-width="0.5"/>
-  <rect x="44"  y="116" width="332" height="8" rx="1" fill="#7F77DD" stroke="#3C3489" stroke-width="0.5"/>
-  <rect x="44"  y="94"  width="60" height="18" rx="2" fill="#C8A86A" stroke="#8B6A30" stroke-width="0.5"/>
-  <rect x="112" y="94"  width="60" height="18" rx="2" fill="#C8A86A" stroke="#8B6A30" stroke-width="0.5"/>
-  <rect x="180" y="94"  width="60" height="18" rx="2" fill="#C8A86A" stroke="#8B6A30" stroke-width="0.5"/>
-  <rect x="248" y="94"  width="60" height="18" rx="2" fill="#C8A86A" stroke="#8B6A30" stroke-width="0.5"/>
-  <rect x="316" y="94"  width="60" height="18" rx="2" fill="#C8A86A" stroke="#8B6A30" stroke-width="0.5"/>
-  <rect x="44"  y="84"  width="332" height="8" rx="1" fill="#7F77DD" stroke="#3C3489" stroke-width="0.5"/>
-  <rect x="78"  y="62"  width="60" height="18" rx="2" fill="#C8A86A" stroke="#8B6A30" stroke-width="0.5"/>
-  <rect x="146" y="62"  width="60" height="18" rx="2" fill="#C8A86A" stroke="#8B6A30" stroke-width="0.5"/>
-  <rect x="214" y="62"  width="60" height="18" rx="2" fill="#C8A86A" stroke="#8B6A30" stroke-width="0.5"/>
-  <rect x="282" y="62"  width="60" height="18" rx="2" fill="#C8A86A" stroke="#8B6A30" stroke-width="0.5"/>
-  <rect x="350" y="62"  width="60" height="18" rx="2" fill="#C8A86A" stroke="#8B6A30" stroke-width="0.5"/>
-  <!-- CRACK: five filled rect segments, no stroke -->
-  <rect x="44"  y="148" width="94"  height="8" fill="#D85A30"/>
-  <rect x="138" y="116" width="8"   height="40" fill="#D85A30"/>
-  <rect x="138" y="116" width="76"  height="8" fill="#D85A30"/>
-  <rect x="206" y="116" width="8"   height="40" fill="#D85A30"/>
-  <rect x="206" y="148" width="170" height="8" fill="#D85A30"/>
-  <!-- Labels -->
-  <line x1="390" y1="120" x2="408" y2="110" stroke="#3C3489" stroke-width="0.6" stroke-dasharray="3 2"/>
-  <text x="412" y="108" font-size="10" fill="#3C3489" font-family="sans-serif">protein mortar</text>
-  <line x1="390" y1="152" x2="408" y2="162" stroke="#D85A30" stroke-width="0.6" stroke-dasharray="3 2"/>
-  <text x="412" y="166" font-size="10" font-weight="500" fill="#D85A30" font-family="sans-serif">crack path</text>
-  <line x1="390" y1="170" x2="408" y2="180" stroke="#8B6A30" stroke-width="0.6" stroke-dasharray="3 2"/>
-  <text x="412" y="184" font-size="10" fill="#8B6A30" font-family="sans-serif">aragonite tablet</text>
-</svg>
-</div>
-
-<div id="s7" style="display:none">
-<svg width="100%" viewBox="0 0 660 240" role="img"><title>Step 7</title>
-  <text x="330" y="22" text-anchor="middle" font-size="16" font-weight="500" fill="#085041" font-family="sans-serif">Nature&#x2019;s design lesson</text>
-  <text x="330" y="42" text-anchor="middle" font-size="13" font-weight="500" fill="#17324D" font-family="sans-serif">Same mineral. Different arrangement. 3,000 times tougher.</text>
-  <rect x="44" y="52" width="572" height="84" rx="8" fill="#D4EDE8" stroke="#0F6E56" stroke-width="0.8"/>
-  <text x="330" y="76" text-anchor="middle" font-size="14" font-weight="500" fill="#085041" font-family="sans-serif">Strength comes from organization, not just materials.</text>
-  <text x="330" y="96" text-anchor="middle" font-size="12" fill="#0F6E56" font-family="sans-serif">Abalone build at ocean temperature, using minerals already dissolved in seawater.</text>
-  <text x="330" y="112" text-anchor="middle" font-size="12" fill="#0F6E56" font-family="sans-serif">The shell returns to ocean chemistry when the animal dies.</text>
-  <text x="330" y="128" text-anchor="middle" font-size="13" font-weight="500" fill="#085041" font-family="sans-serif">High performance and safe return, both achieved through precision.</text>
-  <text x="330" y="154" text-anchor="middle" font-size="12" fill="#17324D" font-family="sans-serif">This architecture now inspires:</text>
-  <rect x="44"  y="162" width="136" height="32" rx="6" fill="#C8EDE0" stroke="#0F6E56" stroke-width="0.5"/>
-  <text x="112" y="182" text-anchor="middle" font-size="11" fill="#085041" font-family="sans-serif">impact-resistant ceramics</text>
-  <rect x="188" y="162" width="136" height="32" rx="6" fill="#C8EDE0" stroke="#0F6E56" stroke-width="0.5"/>
-  <text x="256" y="182" text-anchor="middle" font-size="11" fill="#085041" font-family="sans-serif">body armor</text>
-  <rect x="332" y="162" width="136" height="32" rx="6" fill="#C8EDE0" stroke="#0F6E56" stroke-width="0.5"/>
-  <text x="400" y="182" text-anchor="middle" font-size="11" fill="#085041" font-family="sans-serif">aerospace composites</text>
-  <rect x="476" y="162" width="136" height="32" rx="6" fill="#C8EDE0" stroke="#0F6E56" stroke-width="0.5"/>
-  <text x="544" y="182" text-anchor="middle" font-size="11" fill="#085041" font-family="sans-serif">protective coatings</text>
-  <text x="330" y="218" text-anchor="middle" font-size="12" fill="#40545B" font-family="sans-serif">Built at room temperature. No toxic byproducts. Returns safely to Earth&#x2019;s cycles.</text>
-</svg>
-</div>
-
-</div><!-- end diagram-box -->
-
-<div style="margin:10px 0 14px;min-height:80px">
-  <p id="xcap" style="font-size:14px;color:#17324D;line-height:1.65;margin:0 0 4px"></p>
-  <p id="xsub" style="font-size:12px;color:#666;font-style:italic;margin:0"></p>
-</div>
-
-<div style="display:flex;align-items:center;gap:14px">
-  <button id="xprev" class="xbtn" onclick="xgo(-1)" disabled>&#8592; Back</button>
-  <div id="xdots" style="display:flex;gap:6px;align-items:center"></div>
-  <button id="xnext" class="xbtn" onclick="xgo(1)">Forward &#8594;</button>
-</div>
-
-<p style="font-size:11px;color:#888;font-style:italic;margin:14px 0 0">Environmental Science through Nature&#x2019;s Genius</p>
-
 <script>
-var xcur=0;
-var xcaps=[
-  "Chalk and abalone shell are both made primarily of calcium carbonate, the same mineral. Yet abalone shell is roughly 3,000 times tougher in fracture resistance than chalk. The arrangement makes all the difference.",
-  "The building block is a flat tablet of aragonite, a crystalline form of calcium carbonate. Abalone build from the bottom up, laying each row of tablets followed by a protein layer, then another row of tablets above.",
-  "A nanometer-thin layer of flexible protein is added on top of each row of aragonite tablets. The combination of rigid tablets and flexible mortar, repeated and offset, is what creates toughness.",
-  "The full structure alternates aragonite tablet rows with protein mortar layers, and each tablet row is offset from the row below it. Just as staggered bricks in a wall resist separation better than stacked columns, this offset means no straight vertical path runs through the structure.",
-  "In chalk or plain ceramic, a crack travels in a straight line. No mechanism exists to redirect or absorb the crack's energy. Once a crack starts, the material fails.",
-  "Cracks follow the path of least resistance, which is along the flexible protein layers. The crack travels along protein layer 3, steps up through the gap between two aragonite tablets into protein layer 4, then steps back down through the next gap and continues along protein layer 3. It never passes through an aragonite tablet. Energy is absorbed at each step.",
-  "Researchers studying abalone shell are applying this principle through green chemistry: designing tougher ceramics and protective materials that achieve high performance through molecular organization rather than extreme processing conditions. The key question shifts from what a material is made of to how it is organized, and from how long it lasts to whether it can return safely to natural cycles when its work is done."
-];
-var xsubs=["Step 1 of 7 — the mystery","Step 2 of 7 — start: first aragonite row","Step 3 of 7 — protein mortar layer","Step 4 of 7 — full alternating structure","Step 5 of 7 — crack in chalk","Step 6 of 7 — crack path in abalone shell","Step 7 of 7 — the design lesson"];
-var dots=document.getElementById('xdots');
-for(var i=0;i<7;i++){var d=document.createElement('div');d.className='xdot'+(i===0?' on':'');dots.appendChild(d);}
-function xrender(){
-  for(var i=0;i<7;i++) document.getElementById('s'+(i+1)).style.display=i===xcur?'':'none';
-  document.getElementById('xcap').textContent=xcaps[xcur];
-  document.getElementById('xsub').textContent=xsubs[xcur];
-  document.getElementById('xprev').disabled=xcur===0;
-  document.getElementById('xnext').disabled=xcur===6;
-  var ds=dots.children;
-  for(var i=0;i<ds.length;i++) ds[i].className='xdot'+(i===xcur?' on':'');
+var S=[{h:"Two materials",c:"Nacre is made mostly of the same mineral as solid aragonite, a crystalline form of calcium carbonate, plus a small amount of organic material. Solid aragonite cracks easily. Nacre resists cracking. What makes the difference?"},
+{h:"Tablets",c:"Nacre's building blocks are flat, many-sided tablets of aragonite, each about half a micrometer thick."},
+{h:"Organic layers",c:"Much thinner organic layers, which include proteins and chitin, separate the tablets and help bind them together. They make up less than 5% of nacre by mass."},
+{h:"Layers and stacks",c:"In abalone nacre, tablets form stacks whose centers roughly line up, like columns of coins with slightly uneven edges. Thin organic layers lie between the tablets and between the layers."},
+{h:"A crack in solid aragonite",c:"In a solid crystal, a crack can travel along a relatively direct path."},
+{h:"A crack in nacre",c:"This is one possible path. The crack runs along an organic layer, turns at a gap between tablets, and cuts through one tablet before turning again. Crack deflection, sliding tablets, and stretching organic layers help absorb energy."},
+{h:"What arrangement adds",c:"The ingredients and their arrangement work together. By studying nacre, researchers can explore new ways to make materials resist cracking."}];
+var cur=0, n=S.length, dots=document.getElementById('xdots');
+for(var i=0;i<n;i++){var d=document.createElement('div');d.className='dot';dots.appendChild(d);}
+function render(){
+  for(var i=0;i<n;i++){
+    var el=document.getElementById('s'+(i+1)); el.hidden=(i!==cur);
+    if(i===cur){ el.querySelectorAll('.cc').forEach(function(p){p.style.animation='none';p.getBoundingClientRect();p.style.animation='';}); }
+    dots.children[i].className='dot'+(i===cur?' on':'');
+  }
+  document.getElementById('xhead').textContent=S[cur].h;
+  document.getElementById('xcap').textContent=S[cur].c;
+  document.getElementById('xcount').textContent='Step '+(cur+1)+' of '+n;
+  document.getElementById('xprev').disabled=cur===0;
+  document.getElementById('xnext').disabled=cur===n-1;
 }
-function xgo(d){xcur=Math.max(0,Math.min(6,xcur+d));xrender();}
-xrender();
+function go(d){cur=Math.max(0,Math.min(n-1,cur+d));render();}
+document.getElementById('xprev').addEventListener('click',function(){go(-1);});
+document.getElementById('xnext').addEventListener('click',function(){go(1);});
+document.getElementById('stage').addEventListener('keydown',function(e){
+  if(e.key==='ArrowRight'){go(1);e.preventDefault();} else if(e.key==='ArrowLeft'){go(-1);e.preventDefault();}
+});
+render();
 </script>
 </body>
 </html>
